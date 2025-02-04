@@ -27,7 +27,7 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 	glue = {"org/stepDefinations","org/hooks"},
 	dryRun =false,
 	monochrome =true,
-	tags = "@date",
+	tags = "@sanity",
 //	format = {"pretty","html:report"}    //for older version
 	plugin= {"pretty",
 			"html:target/html_report/cucumber_report.html",

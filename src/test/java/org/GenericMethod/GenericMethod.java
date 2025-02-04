@@ -19,6 +19,7 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -40,28 +41,52 @@ public class GenericMethod {
 		}
 		return false;
 
+	}
+
+	public void waitForsecond(int second) {
+
+		try {
+			Thread.sleep(second * 1000);
+		} catch (InterruptedException e) {
+
 		}
 
-	
-	//this salman code
-	
-
-	String name ="nikhil";
-	
-	public void katrinamthod()
-	{
-		
-		System.out.println("this is the chnges by katrina ");
-		
-		// this is add by katrina 
-		
-		System.out.println(name);
-		
-		System.out.println("this is katrina code");
 	}
-	
-	
 
+	public void clickXpathEelemet(WebDriver driver, String ele) {
+
+		driver.findElement(By.xpath(ele)).click();
+
+	}
+
+	public void clearXpathElement(WebDriver driver, String ele) {
+		driver.findElement(By.xpath(ele)).clear();
+		driver.findElement(By.xpath(ele)).sendKeys(Keys.BACK_SPACE);
+
+	}
+
+	public void clearxpathElemet(WebDriver driver, String ele) {
+		for (int i = 0; i <= 10; i++) {
+
+			driver.findElement(By.xpath(ele)).sendKeys(Keys.BACK_SPACE);
+
+		}
+
+	}
+
+	public void doubleClickxpathElemets(WebDriver driver, String ele) {
+
+		Actions action = new Actions(driver);
+		action.doubleClick(driver.findElement(By.xpath(ele))).perform();
+
+	}
+
+	public void rightClickxpathElemets(WebDriver driver, String ele) {
+
+		Actions action = new Actions(driver);
+		action.contextClick(driver.findElement(By.xpath(ele))).perform();
+
+	}
 
 	public boolean checkVisiblityflag(List<WebElement> elements) {
 		for (WebElement element : elements) {

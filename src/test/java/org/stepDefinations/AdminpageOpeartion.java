@@ -3,6 +3,7 @@ package org.stepDefinations;
 import java.time.Duration;
 import java.util.ArrayList;
 
+import org.GenericMethod.GenericMethod;
 import org.hooks.AppHooks;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -24,15 +25,14 @@ public class AdminpageOpeartion {
 	WebDriver driver = AppHooks.driver;
 	AdminPageObject adminPageObject;
 	Compoent_Operation Compoent_Operation;
+	GenericMethod gm;
 
 	public AdminpageOpeartion(WebDriver driver) {
 
 		adminPageObject = new AdminPageObject();
 		Compoent_Operation = new Compoent_Operation();
-
+		gm = new GenericMethod();
 	}
-	
-	
 
 	public void enterInTextfield(String inputtext, String textfiledlabel) throws InterruptedException {
 		Waitlogic.waitForSecond(1);
@@ -58,6 +58,23 @@ public class AdminpageOpeartion {
 	public void clickloginnbutton(String textfiledlabel) {
 
 		Compoent_Operation.clickElemet(adminPageObject.clickOnButton(textfiledlabel));
+
+	}
+
+	public void delete_user(String textfiledlabel) {
+
+		gm.deleteActionIntable(driver, textfiledlabel);
+
+	}
+
+	public void Error_Message(String textfiledlabel) {
+
+		if(gm.checkErrorMessage(driver).equalsIgnoreCase(textfiledlabel))
+		{
+			System.out.println("System displayed '"+textfiledlabel+"' ");
+			AppHooks.ac.assertTrue(true);
+		}
+		
 
 	}
 

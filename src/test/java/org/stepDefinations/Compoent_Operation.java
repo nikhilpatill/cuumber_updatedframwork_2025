@@ -17,7 +17,6 @@ public class Compoent_Operation {
 	static WebDriver driver = AppHooks.driver;
 	Compoent_Operation Compoent_Operation;
 
-
 	Compoent_Operation() {
 
 		driver = AppHooks.driver;
@@ -72,19 +71,18 @@ public class Compoent_Operation {
 
 		driver.findElement(By.xpath(xpath)).clear();
 		driver.findElement(By.xpath(xpath)).sendKeys(Inputtext);
-		WebElement ele = driver.findElement(By.xpath("(//div[@role='option']/following::span[normalize-space('Ranga  Akunuri')])[1]"));
+		WebElement ele = driver
+				.findElement(By.xpath("(//div[@role='option']/following::span[normalize-space('Ranga  Akunuri')])[1]"));
 		if (ele.isDisplayed() && ele.isEnabled()) {
 			ele.click();
-				
-			} else {
 
-				System.out.println("elemets not dislay =>'" + ele + "'");
+		} else {
 
-			}
+			System.out.println("elemets not dislay =>'" + ele + "'");
 
 		}
 
-	
+	}
 
 	public String getCurrentURL() {
 		return driver.getCurrentUrl();
@@ -231,6 +229,17 @@ public class Compoent_Operation {
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		js.executeScript("arguments[0].srollIntoView()", ele);
 
+	}
+
+	public void closePopUP() {
+
+		Actions ation = new Actions(driver);
+		ation.sendKeys(Keys.ESCAPE).build().perform();
+
+	}
+
+	public void close_tab() {
+		driver.close();
 	}
 
 }

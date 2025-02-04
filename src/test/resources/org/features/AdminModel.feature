@@ -1,7 +1,6 @@
  
 Feature: Login Functionality
-
-
+  @sanity
    Scenario: verify Dashboad page
     Given user_is_on_Admin_module_page
     When Enter LoginPageee Username_field
@@ -11,12 +10,9 @@ Feature: Login Functionality
     Then varify DashboadPagee "Title" IsDisplayed "OrangeHRM"
     Then varify DashboadPagee "dashboadTxt" IsDisplayed "Dashboard"
        
-
+     @sanity
    Scenario: verify Dashboad page
     Given user_is_on_Admin_module_page
-    When Enter LoginPageee Username_field
-    When Enter LoginPageee Password_field
-    When Enter LoginPageee submitBtn
     When Click Admin_module 
     Then varify DashboadPagee "Url" IsDisplayed "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers"
  

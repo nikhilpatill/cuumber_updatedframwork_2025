@@ -3,6 +3,8 @@ package org.hooks;
 import java.io.File;
 import org.apache.logging.log4j.*;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Properties;
 
 import org.BaseUtility.startUp;
@@ -14,10 +16,11 @@ import org.testng.asserts.SoftAssert;
 import org.utilities.BaseUtility;
 import org.utilities.ConfigReader;
 
+import com.google.common.collect.HashBiMap;
+
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
-
 
 public class AppHooks {
 	public static Properties prop;
@@ -26,61 +29,72 @@ public class AppHooks {
 	public static WebDriver driver;
 	public static Scenario scn;
 	public static Logger log;
+	private static Map<String, WebDriver> browserInstance = new HashMap<>();
 
-	
-
-	
-	
-	
-	@Before (order=2)
+	@Before(order = 2)
 	public void init_objects(Scenario scn) {
-		
-		prop =new Properties();
+
+		prop = new Properties();
 		sb = new startUp();
 		ac = new SoftAssert();
 		AppHooks.scn = scn;
-		
-	}
-	
-	@Before(order=3)
-	public void startUp() {
-					
-    	
-	driver = sb.startUp("ch", "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
 
-				
 	}
+
+	@Before(order = 3)
+	public void startUp() {
+		String Url = "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login";
+		String browserType = "ch";
+		String adminUrl = "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers";
+
+		if (browserInstance.containsKey(Url)) {
+			driver = browserInstance.get(Url);
+			if (!driver.getCurrentUrl().equals(Url)) {
+				driver = sb.Hiturl(adminUrl,driver);
+			} }
+		else {
+				driver = sb.startUp(browserType, Url);
+				browserInstance.put(Url, driver);
+
+			}
+
+		}
+
 	
-	@After(order=5)
+
+	@After(order = 5)
 	public void tearDown() {
-		driver.quit();
+		// driver.quit();
 	}
-	
-	
-	@After  (order=10)
+
+	@After(order = 10)
 	public void takeScreenshot() throws InterruptedException {
-		if(AppHooks.scn.isFailed()) {
-			byte[]scn = ((TakesScreenshot)AppHooks.driver).getScreenshotAs(OutputType.BYTES);   //type 2
-			//String scn = ((TakesScreenshot)AppHooks.driver).getScreenshotAs(OutputType.BASE64);    //type3
-			
-			//String scnName = AppHooks.scn.getName().replaceAll(" ","")+"_"+dt+".png";    gives the date(dt)
-			String scnName = AppHooks.scn.getName().replaceAll(" ","")+".png";
-			AppHooks.scn.attach(scn,"image/png",scnName);
+		if (AppHooks.scn.isFailed()) {
+			byte[] scn = ((TakesScreenshot) AppHooks.driver).getScreenshotAs(OutputType.BYTES); // type 2
+			// String scn =
+			// ((TakesScreenshot)AppHooks.driver).getScreenshotAs(OutputType.BASE64);
+			// //type3
+
+			// String scnName = AppHooks.scn.getName().replaceAll(" ","")+"_"+dt+".png";
+			// gives the date(dt)
+			String scnName = AppHooks.scn.getName().replaceAll(" ", "") + ".png";
+			AppHooks.scn.attach(scn, "image/png", scnName);
 		}
-		
-		else
-		{
-			byte[]scn = ((TakesScreenshot)AppHooks.driver).getScreenshotAs(OutputType.BYTES);   //type 2
-			//String scn = ((TakesScreenshot)AppHooks.driver).getScreenshotAs(OutputType.BASE64);    //type3
-			
-			//String scnName = AppHooks.scn.getName().replaceAll(" ","")+"_"+dt+".png";    gives the date(dt)
-			String scnName = AppHooks.scn.getName().replaceAll(" ","")+".png";
-			AppHooks.scn.attach(scn,"image/png",scnName);
+
+		else {
+			byte[] scn = ((TakesScreenshot) AppHooks.driver).getScreenshotAs(OutputType.BYTES); // type 2
+			// String scn =
+			// ((TakesScreenshot)AppHooks.driver).getScreenshotAs(OutputType.BASE64);
+			// //type3
+
+			// String scnName = AppHooks.scn.getName().replaceAll(" ","")+"_"+dt+".png";
+			// gives the date(dt)
+			String scnName = AppHooks.scn.getName().replaceAll(" ", "") + ".png";
+			AppHooks.scn.attach(scn, "image/png", scnName);
 		}
-			
+
 	}
 }
-
 
 //******Type 1- but old way   *******
 //File scn = ((TakesScreenshot)AppHooks.driver).getScreenshotAs(OutputType.FILE);
@@ -91,19 +105,3 @@ public class AppHooks {
 //}catch(IOException e){
 //	e.printStackTrace();
 //}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

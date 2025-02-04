@@ -36,6 +36,7 @@ public class startUp {
 		}
 
 	}
+	
 
 	public void Scrollbyjs(WebElement ele, WebDriver driver) {
 		JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -164,9 +165,8 @@ public class startUp {
 
 	}
 	
-	public WebDriver Hiturl(String Url) {
+	public WebDriver Hiturl(String Url, WebDriver driver) {
 
-		WebDriver driver = null;
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 		driver.get(Url);
 
